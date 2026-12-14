@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Hall from '../components/sections/Hall.astro';
+import Agenda from '../components/sections/Agenda.astro';
+import RoomModal from '../components/sections/RoomModal.astro';
+import { rooms } from '../data/rooms';
+---
+
+<BaseLayout>
+  <Header />
+
+  <main id="contenido">
+    <Hero />
+    <Hall />
+    <Agenda />
+  </main>
+
+  <Footer />
+  <RoomModal />
+
+  <!-- Datos de salas para el modal -->
+  <script
+    type="application/json"
+    id="rooms-data"
+    set:html={JSON.stringify(rooms)}
+  />
+</BaseLayout>

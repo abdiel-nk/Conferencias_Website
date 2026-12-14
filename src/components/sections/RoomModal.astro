@@ -1,0 +1,51 @@
+---
+import { agenda } from '../../data/rooms';
+---
+
+<!-- Modal de detalles de sala -->
+<div
+  class="modal"
+  data-room-modal
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="room-modal-title"
+  hidden
+>
+  <div class="modal__backdrop" data-modal-close></div>
+
+  <div class="modal__dialog">
+    <header class="modal__header">
+      <!-- Imagen de referencia de la sala (la puebla modal.js) -->
+      <img class="modal__media" data-modal-image alt="" width="1366" height="768" />
+      <span class="modal__scrim" aria-hidden="true"></span>
+
+      <div class="modal__header-content">
+        <p class="modal__eyebrow" data-modal-label>DETALLES DE LA SALA</p>
+        <h2 class="modal__title" id="room-modal-title" data-modal-title></h2>
+        <p class="modal__subtitle">Programa · 25 y 26 de noviembre</p>
+      </div>
+
+      <button class="modal__close" type="button" data-modal-close>
+        <span class="sr-only">Cerrar detalles</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="modal__body">
+      <div class="modal__sessions" data-modal-sessions></div>
+
+      <div class="modal__footer">
+        <a
+          class="btn btn--primary"
+          data-modal-zoom
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ingresar a Zoom <span aria-hidden="true">→</span>
+        </a>
+        <p class="modal__note">{agenda.note}</p>
+      </div>
+    </div>
+  </div>
+</div>

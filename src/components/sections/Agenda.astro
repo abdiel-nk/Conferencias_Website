@@ -1,0 +1,75 @@
+---
+import { agenda, rooms } from '../../data/rooms';
+import { keynotes } from '../../data/keynotes';
+import RoomCard from '../ui/RoomCard.astro';
+---
+
+<section class="agenda" id="salas">
+  <div class="agenda__header">
+    <div class="container">
+      <p class="eyebrow">{agenda.eyebrow}</p>
+      <h2 class="agenda__title">{agenda.title}</h2>
+      <p class="agenda__subtitle">{agenda.subtitle}</p>
+    </div>
+  </div>
+
+  <div class="agenda__body">
+    <div class="container">
+      <!-- Selector de día -->
+      <div
+        class="day-switcher"
+        role="group"
+        aria-label="Filtrar por día de la jornada"
+        data-day-switcher
+      >
+        {
+          agenda.days.map((day, i) => (
+            <button
+              class="day-switcher__btn"
+              type="button"
+              data-day-btn={day.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {day.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Conferencia magistral (una por día) -->
+      {
+        keynotes.map((keynote) => (
+          <article class="keynote-session" data-day={keynote.id}>
+            <div class="keynote-session__body">
+              <p class="keynote-session__eyebrow">{agenda.keynote.eyebrow}</p>
+              <h3 class="keynote-session__title">{keynote.title}</h3>
+              <p class="keynote-session__speaker">
+                Ponente: {keynote.speaker}
+              </p>
+            </div>
+            <div class="keynote-session__action">
+              <a
+                class="btn btn--primary"
+                href={keynote.zoomUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {agenda.keynote.cta} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+
+      <!-- Salas paralelas -->
+      <div class="agenda__rooms-head">
+        <p class="eyebrow">{agenda.roomsEyebrow}</p>
+        <h2 class="agenda__rooms-title">{agenda.roomsTitle}</h2>
+      </div>
+
+      <div class="rooms-grid">
+        {rooms.map((room) => <RoomCard room={room} />)}
+      </div>
+    </div>
+  </div>
+</section>

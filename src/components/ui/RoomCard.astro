@@ -1,0 +1,55 @@
+---
+import type { Room } from '../../data/rooms';
+
+interface Props {
+  room: Room;
+}
+
+const { room } = Astro.props;
+---
+
+<article class="room-card">
+  <div class="room-card__head">
+    <span class="room-card__badge" aria-hidden="true">{room.id}</span>
+    <div class="room-card__titles">
+      <p class="room-card__label">{room.label}</p>
+      <h3 class="room-card__name">{room.name}</h3>
+    </div>
+  </div>
+
+  <span class="room-card__pill">25 · 26 NOV</span>
+
+  <div class="room-card__sessions">
+    {
+      room.sessions.map((session) => (
+        <div class="room-session" data-day={session.day}>
+          <p class="room-session__heading">{session.heading}</p>
+          <ul class="room-session__list">
+            {session.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="room-card__actions">
+    <a
+      class="btn btn--primary"
+      href={room.zoomUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ingresar a Zoom <span aria-hidden="true">→</span>
+    </a>
+    <button
+      class="btn btn--outline"
+      type="button"
+      data-room-open={room.id}
+      aria-haspopup="dialog"
+    >
+      Ver detalles <span aria-hidden="true">+</span>
+    </button>
+  </div>
+</article>

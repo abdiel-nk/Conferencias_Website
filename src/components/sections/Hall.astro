@@ -1,0 +1,19 @@
+---
+import { mainHall } from '../../data/hero';
+import { keynotes } from '../../data/keynotes';
+import KeynoteCard from '../ui/KeynoteCard.astro';
+---
+
+<section class="hall" id="conferencia-magistral">
+  <div class="container">
+    <div class="hall__header">
+      <p class="eyebrow">{mainHall.eyebrow}</p>
+      <h2 class="hall__title">{mainHall.title}</h2>
+      <p class="hall__subtitle">{mainHall.subtitle}</p>
+    </div>
+
+    <div class="hall__grid">
+      {keynotes.map((keynote) => <KeynoteCard keynote={keynote} />)}
+    </div>
+  </div>
+</section>

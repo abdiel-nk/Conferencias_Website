@@ -1,0 +1,31 @@
+---
+import type { Keynote } from '../../data/keynotes';
+
+interface Props {
+  keynote: Keynote;
+}
+
+const { keynote } = Astro.props;
+---
+
+<article class="keynote-card">
+  <div class="keynote-card__head">
+    <span class="keynote-card__index" aria-hidden="true">{keynote.index}</span>
+    <span class="keynote-card__day">{keynote.day}</span>
+  </div>
+
+  <h3 class="keynote-card__title">{keynote.title}</h3>
+
+  <p class="keynote-card__speaker">Ponente: {keynote.speaker}</p>
+
+  <div class="keynote-card__actions">
+    <a
+      class="btn btn--primary"
+      href={keynote.zoomUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ingresar a Zoom <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

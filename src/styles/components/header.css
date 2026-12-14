@@ -1,0 +1,213 @@
+/* =========================================================
+   Header / navegación — hoja 01
+   ========================================================= */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  background: rgba(6, 11, 23, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 118px;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header__logo {
+  width: 176px;
+  height: auto;
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+}
+
+.site-nav__link {
+  color: var(--c-white);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-block: 6px;
+  position: relative;
+  transition: color var(--t-fast);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--c-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-fast);
+}
+
+.site-nav__link:hover {
+  color: var(--c-cyan);
+}
+
+.site-nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.site-header__cta {
+  flex-shrink: 0;
+  min-height: 52px;
+  border-radius: var(--r-btn-lg);
+  padding-inline: 24px;
+  font-size: 15px;
+}
+
+/* Toggle solo visible en mobile */
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 10px 4px;
+}
+
+.nav-toggle__icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* =========================================================
+   Menú mobile
+   ========================================================= */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--c-ink-3);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform var(--t), visibility var(--t);
+}
+
+.mobile-nav.is-open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.mobile-nav__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+}
+
+.mobile-nav__brand {
+  color: var(--c-white);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.mobile-nav__close {
+  color: var(--c-white);
+  font-size: 30px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-nav__list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav__link {
+  color: var(--c-white);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-nav__cta {
+  margin-top: auto;
+}
+
+body.nav-locked {
+  overflow: hidden;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1180px) {
+  :root {
+    --gutter: 40px;
+  }
+
+  .site-nav,
+  .site-header__cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header {
+    background: var(--c-ink-2);
+    position: sticky;
+    top: 0;
+  }
+
+  .site-header__inner {
+    min-height: 66px;
+  }
+
+  .site-header__logo {
+    width: 130px;
+  }
+
+  /* Con header sticky, las anclas no deben quedar debajo de él */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 78px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .site-header__logo {
+    width: 116px;
+  }
+}

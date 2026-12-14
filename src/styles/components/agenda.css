@@ -1,0 +1,356 @@
+/* =========================================================
+   Agenda y salas paralelas — hoja 02
+   ========================================================= */
+.agenda {
+  background: var(--c-surface);
+}
+
+/* ---- Cabecera oscura ---- */
+.agenda__header {
+  background: var(--c-ink);
+  color: var(--c-white);
+  padding-block: 48px 56px;
+}
+
+.agenda__header .eyebrow {
+  color: var(--c-cyan);
+}
+
+.agenda__title {
+  margin-top: 16px;
+  font-size: clamp(30px, 4.4vw, 42px);
+  font-weight: 800;
+  color: var(--c-white);
+}
+
+.agenda__subtitle {
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--c-muted-light);
+  font-weight: 400;
+}
+
+/* ---- Cuerpo ---- */
+.agenda__body {
+  padding-block: 44px 96px;
+}
+
+/* ---- Selector de día ---- */
+.day-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.day-switcher__btn {
+  min-height: 48px;
+  padding-inline: 26px;
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  color: var(--c-ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color var(--t-fast), color var(--t-fast),
+    border-color var(--t-fast);
+}
+
+.day-switcher__btn:hover {
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+}
+
+.day-switcher__btn[aria-pressed='true'] {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-white);
+}
+
+/* ---- Card de conferencia magistral ---- */
+.keynote-session {
+  position: relative;
+  margin-top: 36px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card-sm);
+  padding: 30px 36px 30px 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.keynote-session::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: var(--c-cyan);
+  border-radius: 0 4px 4px 0;
+}
+
+.keynote-session__body {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.keynote-session__eyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-blue);
+}
+
+.keynote-session__title {
+  margin-top: 14px;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  color: var(--c-ink-soft);
+  line-height: 1.3;
+}
+
+.keynote-session__speaker {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.keynote-session__action {
+  flex-shrink: 0;
+}
+
+/* ---- Encabezado de salas ---- */
+.agenda__rooms-head {
+  margin-top: 64px;
+}
+
+.agenda__rooms-title {
+  margin-top: 12px;
+  font-size: clamp(26px, 3vw, 30px);
+  font-weight: 800;
+  color: var(--c-ink-soft);
+}
+
+/* ---- Grid de salas (8) ---- */
+.rooms-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+  gap: 40px;
+}
+
+/* ---- Card de sala ---- */
+.room-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  padding: 32px 30px 28px;
+  overflow: hidden;
+  transition: box-shadow var(--t), transform var(--t), border-color var(--t);
+}
+
+.room-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+  border-color: rgba(20, 99, 245, 0.32);
+}
+
+/* Acento superior: degradado cyan → azul (patrón Figma) */
+.room-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--c-cyan) 0%, var(--c-blue) 100%);
+}
+
+/* Halo sutil en la esquina superior derecha */
+.room-card::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(20, 168, 250, 0.14) 0%,
+    rgba(20, 168, 250, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.room-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.room-card__badge {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(140deg, var(--c-cyan) 0%, var(--c-blue) 100%);
+  color: var(--c-white);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 22px rgba(20, 99, 245, 0.3);
+}
+
+.room-card__label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--c-blue);
+}
+
+.room-card__name {
+  margin-top: 5px;
+  font-size: clamp(21px, 2vw, 25px);
+  font-weight: 800;
+  color: var(--c-ink-soft);
+}
+
+.room-card__pill {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+  align-self: flex-start;
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  border-radius: var(--r-pill);
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Sesiones (filtradas por día) ---- */
+.room-card__sessions {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room-session {
+  background: var(--c-surface);
+  border-left: 3px solid var(--c-cyan);
+  border-radius: 0 14px 14px 0;
+  padding: 15px 18px;
+}
+
+.room-session__heading {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-blue);
+}
+
+.room-session__list {
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.room-session__list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.room-session__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-cyan);
+}
+
+/* Estados de filtrado por día */
+[data-day][hidden] {
+  display: none !important;
+}
+
+/* ---- Acciones ---- */
+.room-card__actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.room-card__actions .btn {
+  flex: 1 1 auto;
+  min-width: 168px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 760px) {
+  .agenda__header {
+    padding-block: 40px 44px;
+  }
+
+  .agenda__body {
+    padding-block: 36px 64px;
+  }
+
+  .keynote-session {
+    padding: 26px 24px 26px 32px;
+    align-items: flex-start;
+  }
+
+  .keynote-session__action {
+    width: 100%;
+  }
+
+  .keynote-session__action .btn {
+    width: 100%;
+  }
+
+  .agenda__rooms-head {
+    margin-top: 48px;
+  }
+
+  .rooms-grid {
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .room-card {
+    padding: 30px 22px 24px;
+  }
+
+  .room-card__actions .btn {
+    min-width: 0;
+  }
+}

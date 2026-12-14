@@ -1,0 +1,40 @@
+---
+import { hero } from '../../data/hero';
+---
+
+<section class="hero" id="inicio">
+  <div class="hero__media" aria-hidden="true">
+    <img
+      src="/images/hero-auditorium.png"
+      alt=""
+      width="1440"
+      height="830"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="container hero__content">
+    <p class="hero__eyebrow">{hero.eyebrow}</p>
+
+    <h1 class="hero__title">
+      <span class="hero__title-line">{hero.titleTop}</span>
+      <span class="hero__title-accent">{hero.titleBottom}</span>
+    </h1>
+
+    <p class="hero__desc">
+      {hero.description.map((line) => <span>{line}<br /></span>)}
+    </p>
+
+    <div class="hero__meta">
+      <span class="hero__meta-item">{hero.date}</span>
+      <span class="hero__meta-item">{hero.location}</span>
+    </div>
+
+    <div class="hero__cta">
+      <a class="btn btn--cyan btn--pill" href="#salas">
+        {hero.cta} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
