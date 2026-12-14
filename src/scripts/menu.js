@@ -1,7 +1,4 @@
-/**
- * Menú de navegación mobile: abrir / cerrar, bloqueo de scroll,
- * cierre con Escape y foco devuelto al botón que lo abrió.
- */
+
 const openBtn = document.querySelector('[data-nav-open]');
 const closeBtn = document.querySelector('[data-nav-close]');
 const menu = document.querySelector('[data-mobile-nav]');
@@ -16,7 +13,6 @@ if (openBtn && closeBtn && menu) {
 
     if (open) {
       menu.removeAttribute('hidden');
-      // Forzar reflow para que la transición de entrada se dispare
       void menu.getBoundingClientRect();
       menu.classList.add('is-open');
       openBtn.setAttribute('aria-expanded', 'true');
@@ -34,8 +30,6 @@ if (openBtn && closeBtn && menu) {
       const finish = () => {
         if (!menu.classList.contains('is-open')) {
           menu.setAttribute('hidden', '');
-          // preventScroll: devolver el foco no debe interrumpir el
-          // desplazamiento suave que dispara el enlace.
           /** @type {HTMLElement} */ (openBtn).focus({ preventScroll: true });
         }
       };

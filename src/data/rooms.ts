@@ -212,12 +212,6 @@ const roomSeeds: RoomSeed[] = [
   },
 ];
 
-/**
- * Imagen de referencia por sala.
- * Hay 4 imágenes disponibles: se distribuyen según la especialidad
- * dominante de cada sala, balanceadas 2/2/2/2 y sin repetir en salas
- * cuyo programa no coincide.
- */
 const roomImages: Record<string, string> = {
   '01': '/images/01_atencion_prenatal_1920x1080.jpg', // Gineco Obstetricia
   '02': '/images/01_atencion_prenatal_1920x1080.jpg', // Gineco Obstetricia
@@ -234,7 +228,6 @@ export const rooms: Room[] = roomSeeds.map((seed) => ({
   image: roomImages[seed.id] ?? '',
 }));
 
-/** Agenda (hoja 02): encabezado de sección + keynote destacado. */
 export const agenda = {
   eyebrow: 'PROGRAMA ACADÉMICO  /  UPEU',
   title: 'Agenda y salas paralelas',

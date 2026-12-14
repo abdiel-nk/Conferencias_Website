@@ -1,7 +1,3 @@
-/**
- * Conferencia magistral — 2 sesiones que comparten la misma sala Zoom (Sala Principal).
- * Texto tomado tal cual del brief / hoja 01 del diseño.
- */
 
 export const keynoteZoomUrl =
   'https://us06web.zoom.us/j/81459712163?pwd=XGz07dmDGCqRh41LE77us96Ysex4xv.1';

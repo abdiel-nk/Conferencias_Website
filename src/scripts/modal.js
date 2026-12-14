@@ -1,7 +1,4 @@
-/**
- * Modal de detalles de sala.
- * Lee los datos de #rooms-data y puebla el diálogo al pulsar "Ver detalles".
- */
+
 const modal = document.querySelector('[data-room-modal]');
 const dataEl = document.getElementById('rooms-data');
 
@@ -31,7 +28,6 @@ if (modal && dataEl) {
     if (labelEl) labelEl.textContent = `DETALLES DE LA ${room.name.toUpperCase()}`;
     titleEl.textContent = room.name;
 
-    // Imagen de referencia en la cabecera del modal
     if (imageEl instanceof HTMLImageElement) {
       if (room.image) {
         imageEl.src = room.image;
@@ -61,7 +57,6 @@ if (modal && dataEl) {
     );
 
     modal.removeAttribute('hidden');
-    // Forzar reflow para que la transición de opacidad se dispare
     void modal.getBoundingClientRect();
     modal.classList.add('is-open');
     document.body.classList.add('nav-locked');
@@ -80,7 +75,6 @@ if (modal && dataEl) {
       lastFocused = null;
     };
 
-    // Solo el propio modal (no transiciones hijas que burbujean)
     const onEnd = (event) => {
       if (event.target !== modal) return;
       modal.removeEventListener('transitionend', onEnd);
@@ -88,7 +82,6 @@ if (modal && dataEl) {
     };
 
     modal.addEventListener('transitionend', onEnd);
-    // Respaldo por si la transición no se dispara
     window.setTimeout(() => {
       if (!modal.classList.contains('is-open')) finish();
     }, 350);
@@ -110,7 +103,6 @@ if (modal && dataEl) {
       return;
     }
 
-    // Foco atrapado dentro del diálogo
     if (event.key === 'Tab' && dialog) {
       const focusable = /** @type {HTMLElement[]} */ (
         Array.from(
@@ -132,10 +124,6 @@ if (modal && dataEl) {
     }
   });
 
-  /**
-   * Precarga las imágenes de referencia cuando el navegador queda
-   * inactivo, para que el modal abra sin parpadeo ni espera.
-   */
   const preloadImages = () => {
     rooms.forEach((room) => {
       if (!room.image) return;

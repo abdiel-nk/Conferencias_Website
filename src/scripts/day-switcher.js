@@ -1,7 +1,4 @@
-/**
- * Selector de día (MARTES / MIÉRCOLES) de la sección de agenda.
- * Filtra todos los bloques con [data-day] según el día activo.
- */
+
 const switcher = document.querySelector('[data-day-switcher]');
 
 if (switcher) {
@@ -27,7 +24,6 @@ if (switcher) {
       activate(btn.getAttribute('data-day-btn'));
     });
 
-    // Navegación con flechas dentro del grupo
     btn.addEventListener('keydown', (event) => {
       const key = /** @type {KeyboardEvent} */ (event).key;
       if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
@@ -40,7 +36,6 @@ if (switcher) {
     });
   });
 
-  // Estado inicial: primer día (martes)
   const initial =
     buttons.find((btn) => btn.getAttribute('aria-pressed') === 'true') ??
     buttons[0];
